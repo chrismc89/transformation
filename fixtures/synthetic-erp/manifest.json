@@ -1,0 +1,60 @@
+{
+  "as_of": "2026-12-01",
+  "seed": 42,
+  "synthetic": true,
+  "planted": [
+    {
+      "problem": "contract_ending",
+      "jira_key": "PROC-3",
+      "po_number": "4500001004",
+      "contract_end": "2026-12-22"
+    },
+    {
+      "problem": "savings_leak",
+      "jira_key": "PROC-6",
+      "po_number": "4500001007",
+      "negotiated_price": 267.06,
+      "billed_unit_price": 296.32
+    },
+    {
+      "problem": "claimed_not_invoiced",
+      "jira_key": "PROC-7",
+      "po_numbers": [
+        "4500001009",
+        "4500001010"
+      ],
+      "jira_status": "Done"
+    },
+    {
+      "problem": "savings_leak",
+      "jira_key": "PROC-8",
+      "po_number": "4500001011",
+      "negotiated_price": 202.15,
+      "billed_unit_price": 219.9
+    },
+    {
+      "problem": "contract_ending",
+      "jira_key": "PROC-9",
+      "po_number": "4500001012",
+      "contract_end": "2026-12-23"
+    },
+    {
+      "problem": "claimed_not_invoiced",
+      "jira_key": "PROC-10",
+      "po_numbers": [
+        "4500001013"
+      ],
+      "jira_status": "Done"
+    },
+    {
+      "problem": "off_contract",
+      "jira_key": "",
+      "po_number": "4500001016"
+    },
+    {
+      "problem": "off_contract",
+      "jira_key": "",
+      "po_number": "4500001017"
+    }
+  ]
+}
