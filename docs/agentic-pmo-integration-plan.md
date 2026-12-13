@@ -23,6 +23,16 @@ Support program and project procurement inside Agentic PMO. Reuse the Signal Eng
 
 Both systems do the same job: read project data, apply rules, rank risk. The gap is the data. Agentic PMO records carry no money fields.
 
+### What `vesalta-delivery` already has (review of 2026-12-12)
+
+- No financial tools. About 38 tools, none for prices, invoices, POs, contracts or savings.
+- One budget number, `budget_variance_pct`, read by `BudgetVarianceRule` (yellow at 10% or more, red at 25% or more). Nothing sets it from real data, so it starts at 0.0 and stays there.
+- A staging record already carries free-form `raw_metadata` (plain JSON, up to 8,192 bytes). The gate reads only `status`, `labels`, `story_points` and `opened_on`. So PO facts can travel through Sensing without a change to the record shape.
+- The gap is on the way out. The `analyst_agent` role has 10 read tools and none returns staged items or `raw_metadata`. A new read tool, or new brief fields, is the real `vesalta-delivery` work.
+- Seven fixed event types, none for procurement. ERP rows would use `status_update` with PO keys in `raw_metadata`.
+- Money values are not gated today. A negative or non-numeric price would pass.
+- Not read: route code, and the shape of the `morning_brief` output.
+
 ## 4. Constraints from Agentic PMO (must hold)
 
 1. Data only through the Core Agent API. No database access.
@@ -110,8 +120,9 @@ This needs a change in `vesalta-delivery` first.
 
 | # | Task | Repo |
 |---|---|---|
-| 2.1 | Add money fields to the staging record and to the gate: PO number, negotiated price, planned and invoiced quantity, invoiced amount, contract end, plus the Signal Engine fields (target, validated, realized, stage) | `vesalta-delivery` |
-| 2.2 | Expose them in the brief the Analyst reads | `vesalta-delivery` |
+| 2.1 | Define the PO keys that ride in `raw_metadata` (PO number, Jira key, negotiated price, planned and invoiced quantity, invoiced amount, contract end, PO status), plus the Signal Engine fields (target, validated, realized, stage). No change to the record shape or event types. Keep a record under 8,192 bytes. | `vesalta-delivery` |
+| 2.2 | Add gate checks for those keys: hold back a negative or non-numeric value, or a missing PO number, with a reason. The gate reads none of them today. | `vesalta-delivery` |
+| 2.2b | Give the Analyst a way to read them: one new read tool (preferred) or new `morning_brief` fields. Add the tool to the `analyst_agent` list in `agent_api/personas.py`, or the Analyst gets a 403. | `vesalta-delivery` |
 | 2.3 | Add an `erp_csv` source beside `jira_csv`. Read-only. Link to Jira by key. Column mapping in one file. | `agentic-pmo` Sensing (`sources.py`, `mapping.py`) |
 | 2.4 | Map Jira custom fields (or Asana fields) to the savings fields | `agentic-pmo` Sensing |
 | 2.5 | Port the four ERP rules from `rules/` into the Analyst. Keep the same ids, priorities and evidence ids. | `agentic-pmo` Analyst (`rank.py`) |
